@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>♨️【泉心聚力·森氧同行】团建满意度分析报告</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'PingFang SC', 'Helvetica Neue', Arial, sans-serif; background: #F6F8FA; color: #1A1A2E; line-height: 1.8; }
+
+  /* ── Header ── */
+  .header { background: linear-gradient(135deg, #0E4A3F 0%, #1A7A6A 50%, #2E9E8A 100%); color: #fff; padding: 48px 40px 40px; position: relative; overflow: hidden; }
+  .header::after { content: ''; position: absolute; bottom: -30px; left: 0; right: 0; height: 60px; background: #F6F8FA; border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
+  .header h1 { font-size: 26px; font-weight: 700; letter-spacing: 1px; }
+  .header .sub { margin-top: 8px; font-size: 14px; opacity: 0.82; }
+  .header .meta { margin-top: 20px; display: flex; gap: 24px; flex-wrap: wrap; }
+  .header .meta span { background: rgba(255,255,255,0.15); padding: 5px 14px; border-radius: 20px; font-size: 13px; }
+
+  /* ── Container ── */
+  .container { max-width: 960px; margin: -20px auto 40px; padding: 0 20px; position: relative; z-index: 1; }
+  .card { background: #fff; border-radius: 16px; padding: 32px; margin-bottom: 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+
+  /* ── KPI Strip ── */
+  .kpi-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-bottom: 24px; }
+  .kpi { background: #fff; border-radius: 14px; padding: 20px 16px; text-align: center; box-shadow: 0 2px 12px rgba(0,0,0,0.06); position: relative; overflow: hidden; }
+  .kpi::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; }
+  .kpi:nth-child(1)::before { background: #5CB85C; }
+  .kpi:nth-child(2)::before { background: #D9534F; }
+  .kpi:nth-child(3)::before { background: #5CB85C; }
+  .kpi:nth-child(4)::before { background: #5CB85C; }
+  .kpi:nth-child(5)::before { background: #4CAF50; }
+  .kpi .label { font-size: 13px; color: #888; margin-bottom: 6px; }
+  .kpi .value { font-size: 32px; font-weight: 800; }
+  .kpi:nth-child(1) .value { color: #5CB85C; }
+  .kpi:nth-child(2) .value { color: #D9534F; }
+  .kpi:nth-child(3) .value { color: #5CB85C; }
+  .kpi:nth-child(4) .value { color: #5CB85C; }
+  .kpi:nth-child(5) .value { color: #4CAF50; }
+  .kpi .sub { font-size: 12px; color: #AAA; margin-top: 2px; }
+
+  /* ── Section Titles ── */
+  .sec-title { font-size: 17px; font-weight: 700; color: #0E4A3F; margin-bottom: 18px; padding-left: 12px; border-left: 4px solid #2E9E8A; display: flex; align-items: center; gap: 8px; }
+  .sec-title .icon { font-size: 20px; }
+
+  /* ── Bar Chart (CSS) ── */
+  .bar-chart { display: flex; flex-direction: column; gap: 14px; }
+  .bar-row { display: flex; align-items: center; gap: 12px; }
+  .bar-label { width: 110px; font-size: 13px; color: #555; text-align: right; flex-shrink: 0; }
+  .bar-track { flex: 1; height: 26px; background: #F0F0F0; border-radius: 13px; position: relative; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 13px; display: flex; align-items: center; padding-left: 10px; font-size: 12px; color: #fff; font-weight: 600; transition: width 1s ease; }
+  .bar-legend { font-size: 12px; color: #888; min-width: 80px; }
+  .bar-fill.score-5  { background: linear-gradient(90deg, #2E9E8A, #3CB88A); }
+  .bar-fill.score-4  { background: linear-gradient(90deg, #5CB85C, #68C86A); }
+  .bar-fill.score-3  { background: linear-gradient(90deg, #F0AD4E, #F5C15A); }
+  .bar-fill.score-2  { background: linear-gradient(90deg, #E88A38, #F0A050); }
+  .bar-fill.score-1  { background: linear-gradient(90deg, #D9534F, #E07070); }
+
+  /* ── Radar (CSS) ── */
+  .radar-wrap { display: flex; justify-content: center; margin: 10px 0; }
+  .radar { position: relative; width: 260px; height: 260px; }
+  .radar .axis { position: absolute; top: 50%; left: 50%; }
+  .radar .grid-circle { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); border: 1px solid #E8E8E8; border-radius: 50%; }
+  .radar .grid-circle:nth-child(1) { width: 52px; height: 52px; }
+  .radar .grid-circle:nth-child(2) { width: 104px; height: 104px; }
+  .radar .grid-circle:nth-child(3) { width: 156px; height: 156px; }
+  .radar .grid-circle:nth-child(4) { width: 208px; height: 208px; }
+  .radar .grid-circle:nth-child(5) { width: 260px; height: 260px; }
+  .radar .label { position: absolute; font-size: 11px; color: #888; white-space: nowrap; }
+  .radar .dot { position: absolute; width: 10px; height: 10px; background: #2E9E8A; border-radius: 50%; transform: translate(-50%,-50%); z-index: 2; }
+  .radar .polygon { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+
+  /* ── Improvements ── */
+  .imp-list { display: flex; flex-direction: column; gap: 16px; }
+  .imp-item { display: flex; gap: 16px; align-items: flex-start; }
+  .imp-priority { width: 80px; flex-shrink: 0; text-align: center; padding: 6px 0; border-radius: 8px; font-size: 13px; font-weight: 700; }
+  .imp-p1 { background: #FDE8E8; color: #C0392B; }
+  .imp-p2 { background: #FFF3E0; color: #E67E22; }
+  .imp-p3 { background: #E8F8F0; color: #27AE60; }
+  .imp-body { flex: 1; }
+  .imp-body h4 { font-size: 14px; font-weight: 700; color: #333; margin-bottom: 4px; }
+  .imp-body p { font-size: 13px; color: #666; line-height: 1.7; }
+
+  /* ── Willingness ── */
+  .will-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0; }
+  .will-box { text-align: center; padding: 18px 10px; border-radius: 12px; }
+  .will-box .big { font-size: 36px; font-weight: 800; }
+  .will-box .desc { font-size: 12px; color: #888; margin-top: 4px; }
+  .will-yes    { background: #E8F8F0; }
+  .will-yes .big    { color: #27AE60; }
+  .will-maybe  { background: #FFF8E1; }
+  .will-maybe .big  { color: #F0AD4E; }
+  .will-no     { background: #FDE8E8; }
+  .will-no .big     { color: #D9534F; }
+
+  /* ── Preference Tags ── */
+  .tag-list { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  .tag { background: #E8F8F0; color: #1A7A6A; padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; }
+  .tag em { font-style: normal; color: #E8A838; margin-left: 4px; }
+
+  /* ── Suggestion Cards ── */
+  .sug-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .sug-card { background: #FAFCFA; border: 1px solid #E0F0EA; border-radius: 10px; padding: 14px 16px; font-size: 13px; color: #444; line-height: 1.7; position: relative; }
+  .sug-card::before { content: '💬'; position: absolute; top: 10px; right: 12px; font-size: 14px; opacity: 0.4; }
+
+  /* ── NPS Badge ── */
+  .nps-badge { display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, #E8F8F0, #D5F5E3); padding: 10px 20px; border-radius: 30px; margin: 12px 0; }
+  .nps-badge .nps-val { font-size: 28px; font-weight: 800; color: #1A7A6A; }
+  .nps-badge .nps-label { font-size: 13px; color: #555; }
+
+  /* ── Future Suggestions Table ── */
+  .future-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+  .future-table th { background: #E8F8F0; color: #1A7A6A; font-size: 13px; padding: 10px 14px; text-align: left; }
+  .future-table td { font-size: 13px; padding: 10px 14px; border-bottom: 1px solid #F0F0F0; color: #444; }
+  .future-table tr:last-child td { border-bottom: none; }
+
+  /* ── HR Note Box ── */
+  .hr-note { background: linear-gradient(135deg, #F0FAF6, #E8F4F0); border-left: 4px solid #2E9E8A; border-radius: 0 12px 12px 0; padding: 18px 20px; margin-top: 16px; }
+  .hr-note h4 { font-size: 14px; color: #1A7A6A; margin-bottom: 8px; }
+  .hr-note p { font-size: 13px; color: #555; line-height: 1.8; }
+
+  /* ── Footer ── */
+  .footer { text-align: center; font-size: 12px; color: #BBB; padding: 20px; }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="header">
+  <h1>♨️【泉心聚力 · 森氧同行】团建满意度分析报告</h1>
+  <div class="sub">OC 模块 · HRBP 团建后评估</div>
+  <div class="meta">
+    <span>📅 活动日期：2026年6月7日（周六）— 6月8日（周日）</span>
+    <span>📝 有效问卷：120 份</span>
+    <span>📊 分析日期：2026年6月10日</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- KPI Strip -->
+  <div class="kpi-strip">
+    <div class="kpi">
+      <div class="label">整体满意度</div>
+      <div class="value">4.67</div>
+      <div class="sub">/ 5.00</div>
+    </div>
+    <div class="kpi">
+      <div class="label">餐饮服务</div>
+      <div class="value">4.31</div>
+      <div class="sub">待提升 ⚠️</div>
+    </div>
+    <div class="kpi">
+      <div class="label">行程安排</div>
+      <div class="value">4.67</div>
+      <div class="sub">/ 5.00</div>
+    </div>
+    <div class="kpi">
+      <div class="label">服务与组织</div>
+      <div class="value">4.89</div>
+      <div class="sub">最高分 ⭐</div>
+    </div>
+    <div class="kpi">
+      <div class="label">游戏活动</div>
+      <div class="value">4.56</div>
+      <div class="sub">/ 5.00</div>
+    </div>
+  </div>
+
+  <!-- Card 1: 核心结论 -->
+  <div class="card">
+    <div class="sec-title"><span class="icon">📊</span> 核心结论</div>
+    <p style="font-size:14px; color:#444; line-height:2; margin-bottom:16px;">
+      本次团建整体满意度 <strong style="color:#2E9E8A;">4.67 / 5.00</strong>，97.5% 的参与者给了 4 分或以上好评，NPS 净推荐值高达 <strong style="color:#2E9E8A;">97.5</strong>（推荐者 117 人，贬损者 0 人），表明活动在整体体验上获得高度认可。<br>
+      <strong style="color:#2E9E8A;">服务与组织（4.89 分）</strong>是所有维度中表现最佳的，满分率 89.2%，说明 OC 团队的筹备与现场执行非常到位。
+    </p>
+    <div class="nps-badge">
+      <span class="nps-val">NPS 97.5</span>
+      <span class="nps-label">推荐者 117 · 贬损者 0 · 满分率 70.0%</span>
+    </div>
+
+    <div style="margin-top:20px;">
+      <div class="sec-title" style="font-size:14px;"><span class="icon">📈</span> 五维打分分布</div>
+      <div class="bar-chart" style="margin-top:14px;">
+        <!-- 服务与组织 -->
+        <div class="bar-row">
+          <div class="bar-label">服务与组织</div>
+          <div class="bar-track"><div class="bar-fill score-5" style="width:97.5%;">5分 · 89.2%（107人）</div></div>
+          <div class="bar-legend">均分 4.89</div>
+        </div>
+        <!-- 整体满意度 -->
+        <div class="bar-row">
+          <div class="bar-label">整体满意度</div>
+          <div class="bar-track"><div class="bar-fill score-5" style="width:93.4%;">5分 · 70.0%（84人）</div></div>
+          <div class="bar-legend">均分 4.67</div>
+        </div>
+        <!-- 行程安排 -->
+        <div class="bar-row">
+          <div class="bar-label">行程安排</div>
+          <div class="bar-track"><div class="bar-fill score-5" style="width:93.4%;">5分 · 73.3%（88人）</div></div>
+          <div class="bar-legend">均分 4.67</div>
+        </div>
+        <!-- 游戏活动 -->
+        <div class="bar-row">
+          <div class="bar-label">游戏活动</div>
+          <div class="bar-track"><div class="bar-fill score-4" style="width:91.2%;">5分 · 68.3%（82人）</div></div>
+          <div class="bar-legend">均分 4.56</div>
+        </div>
+        <!-- 餐饮服务 -->
+        <div class="bar-row">
+          <div class="bar-label">餐饮服务 ⚠️</div>
+          <div class="bar-track"><div class="bar-fill score-3" style="width:82.5%;">5分 · 50.8%（61人）| 3分以下 1.7%</div></div>
+          <div class="bar-legend">均分 4.31</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 2: 可提升方向 -->
+  <div class="card">
+    <div class="sec-title"><span class="icon">🔧</span> 可提升方向</div>
+    <div class="imp-list">
+      <!-- P1 -->
+      <div class="imp-item">
+        <div class="imp-priority imp-p1">P1 高优先</div>
+        <div class="imp-body">
+          <h4>【餐饮质量与多样性】50 票改进呼声第一</h4>
+          <p>
+            <strong>核心问题：</strong>午餐出餐温度偏凉、口味偏清淡（部分同事反馈"味道不够重"）、晚餐选择较少。<br>
+            <strong>建议行动：</strong>① 提前与餐厅约定保温方案（保温箱/现场加热）；② 菜单设计兼顾清淡与重口味（增加辣味调料台）；③ 若含晚餐，增加 1-2 种主食选项或自助小火锅形式。
+          </p>
+        </div>
+      </div>
+      <!-- P2 -->
+      <div class="imp-item">
+        <div class="imp-priority imp-p2">P2 中优先</div>
+        <div class="imp-body">
+          <h4>【行程时间节奏】出发偏早、返程偏赶</h4>
+          <p>
+            <strong>核心问题：</strong>集合出发时间（9:00）过早，部分同事希望 10:00 以后出发；返程时间（14:00）偏紧，感觉"还没歇够就要走"。<br>
+            <strong>建议行动：</strong>① 若酒店距离公司 ≤1.5h，出发时间不早于 10:00；② 返程时间延后至 15:00 左右，给大家充足收拾和午餐时间；③ 若次日有工作安排，提前在邀请函中告知，便于同事合理安排。
+          </p>
+        </div>
+      </div>
+      <!-- P3 -->
+      <div class="imp-item">
+        <div class="imp-priority imp-p3">P3 建议</div>
+        <div class="imp-body">
+          <h4>【雨天备案 & 活动备选方案】</h4>
+          <p>
+            <strong>核心问题：</strong>本次团建以户外为主，若遇雨天需有室内备案；部分同事反馈"除了寻色/奇遇，其他活动时间偏短"。<br>
+            <strong>建议行动：</strong>① 每次团建准备一套室内备选方案（手工 DIY、观影、KTV）；② 增加 1-2 个全员可参与的团体小游戏（如团体拍照打卡挑战），提升整体参与感；③ 游戏规则提前通过飞书群推送，减少现场解释时间。
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 3: 最满意 & 需改进 -->
+  <div class="card">
+    <div class="sec-title"><span class="icon">🔍</span> 员工反馈 TOP 分析</div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px;">
+      <!-- 最满意 -->
+      <div>
+        <div style="font-size:14px; font-weight:700; color:#2E9E8A; margin-bottom:12px;">✅ 最满意的地方 TOP 5</div>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; background:#F0FAF6; padding:10px 14px; border-radius:10px;">
+            <span style="font-size:13px; color:#333;">🏨 团建环境舒适</span><span style="font-size:14px; font-weight:700; color:#2E9E8A;">109票</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; background:#F0FAF6; padding:10px 14px; border-radius:10px;">
+            <span style="font-size:13px; color:#333;">📋 行程安排合理</span><span style="font-size:14px; font-weight:700; color:#2E9E8A;">89票</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; background:#F0FAF6; padding:10px 14px; border-radius:10px;">
+            <span style="font-size:13px; color:#333;">🎮 活动有趣易参与</span><span style="font-size:14px; font-weight:700; color:#2E9E8A;">59票</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; background:#F0FAF6; padding:10px 14px; border-radius:10px;">
+            <span style="font-size:13px; color:#333;">🍽️ 餐食口味合宜</span><span style="font-size:14px; font-weight:700; color:#2E9E8A;">57票</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; background:#F0FAF6; padding:10px 14px; border-radius:10px;">
+            <span style="font-size:13px; color:#333;">🎁 活动奖品等福利配置</span><span style="font-size:14px; font-weight:700; color:#2E9E8A;">46票</span>
+          </div>
+        </div>
+      </div>
+      <!-- 需改进 -->
+      <div>
+        <div style="font-size:14px; font-weight:700; color:#E67E22; margin-bottom:12px;">⚠️ 需改进的地方 TOP 5</div>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; background:#FFF8F0; padding:10px 14px; border-radius:10px;">
+            <span style="font-size:13px; color:#333;">🍽️ 餐食口味合宜</span><span style="font-size:14px; font-weight:700; color:#E67E22;">50票</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; background:#FFF8F0; padding:10px 14px; border-radius:10px;">
+            <span style="font-size:13px; color:#333;">⏰ 无（无改进意见）</span><span style="font-size:14px; font-weight:700; color:#E67E22;">45票</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; background:#FFF8F0; padding:10px 14px; border-radius:10px;">
+            <span style="font-size:13px; color:#333;">🎮 活动有趣易参与</span><span style="font-size:14px; font-weight:700; color:#E67E22;">21票</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; background:#FFF8F0; padding:10px 14px; border-radius:10px;">
+            <span style="font-size:13px; color:#333;">📋 行程安排合理</span><span style="font-size:14px; font-weight:700; color:#E67E22;">20票</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; background:#FFF8F0; padding:10px 14px; border-radius:10px;">
+            <span style="font-size:13px; color:#333;">🎁 活动奖品等福利配置</span><span style="font-size:14px; font-weight:700; color:#E67E22;">10票</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 4: 再次参与意愿 & 偏好 -->
+  <div class="card">
+    <div class="sec-title"><span class="icon">💚</span> 再次参与意愿 & 团建形式偏好</div>
+    <div class="will-strip">
+      <div class="will-box will-yes">
+        <div class="big">65</div>
+        <div class="desc">非常愿意（54.2%）</div>
+      </div>
+      <div class="will-box will-yes">
+        <div class="big">49</div>
+        <div class="desc">愿意（40.8%）</div>
+      </div>
+      <div class="will-box will-maybe">
+        <div class="big">6</div>
+        <div class="desc">无所谓（5.0%）</div>
+      </div>
+    </div>
+    <p style="font-size:13px; color:#555; margin-top:4px;"><strong>96.5%</strong> 的员工表示愿意或非常愿意再次参加团建，说明本次团建在员工心中建立了很强的正向记忆。</p>
+
+    <div style="margin-top:20px;">
+      <div class="sec-title" style="font-size:14px;"><span class="icon">🎯</span> 团建形式偏好（多选）</div>
+      <div class="tag-list">
+        <div class="tag">温泉 / 度假类休闲放松型 <em>100票</em></div>
+        <div class="tag">户外拓展 / 运动竞技型 <em>38票</em></div>
+        <div class="tag">主题轰趴 / 桌游剧本杀类 <em>36票</em></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 5: 未来团建建议 -->
+  <div class="card">
+    <div class="sec-title"><span class="icon">🚀</span> 未来团建建议</div>
+    <table class="future-table">
+      <thead>
+        <tr><th>建议方向</th><th>具体举措</th><th>优先级</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>🏨 <strong>保持优势</strong></td><td>继续选择温泉/Staycation 类度假场地；保持高自由度的行程设计；延续贴心补给包 & 奖品福利机制</td><td>P0 必须</td></tr>
+        <tr><td>🍽️ <strong>餐饮升级</strong></td><td>提前确认菜单，增加口味多样性；准备保温方案；若含晚餐，增加主食选项或自助形式</td><td>P1 高优先</td></tr>
+        <tr><td>⏰ <strong>时间优化</strong></td><td>出发不早于 10:00；返程延至 15:00 左右；准备雨天/高温预案（室内活动备选）</td><td>P2 中优先</td></tr>
+        <tr><td>🎮 <strong>活动设计</strong></td><td>提前推送游戏规则；探索桌游/剧本杀/手工 DIY 等室内选项，丰富天气不佳时的活动储备</td><td>P2 中优先</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Card 6: 员工好评语录 -->
+  <div class="card">
+    <div class="sec-title"><span class="icon">💬</span> 员工好评语录</div>
+    <div class="sug-grid">
+      <div class="sug-card">"夯爆了！很放松，行程安排也合理。辛苦各位老师们的付出！非常感谢！"</div>
+      <div class="sug-card">"非常棒，给了很高的自由度，很喜欢这种 staycation 形式！"</div>
+      <div class="sug-card">"行程轻松，准备的补给包很贴心周到，点赞！"</div>
+      <div class="sug-card">"我希望下次还有自助早餐，特别好吃！"</div>
+      <div class="sug-card">"本次团建氛围超棒，整体体验非常好，没有其他建议，辛苦各位工作人员。"</div>
+      <div class="sug-card">"工作人员安排细致贴心，挺好！"</div>
+      <div class="sug-card">"团建安排休闲不累，整体安排合理，很舒适。"</div>
+      <div class="sug-card">"除了餐食稍微拉了一点，其他夯爆了！"</div>
+      <div class="sug-card">"非常满意！住宿环境很好，晚餐和次日早餐都非常 nice。"</div>
+      <div class="sug-card">"本次团建整体体验很好，只是安排的时间偏短，一天的行程玩不太够哈哈！"</div>
+    </div>
+    <p style="font-size:12px; color:#AAA; margin-top:12px; text-align:right;">* 精选自 57 条有效开放建议</p>
+  </div>
+
+</div>
+
+<div class="footer">
+  Generated by WorkBuddy · OC Module HRBP · 2026-06-10 · 有效样本 120 份
+</div>
+
+</body>
+</html>
